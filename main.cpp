@@ -9,26 +9,25 @@ std::string mainSelect;
 int optSelect;
 double value;
 
+bool programRunning = true; // program state
+
 /*Hashmap of accounts*/
 std::unordered_map<std::string, double> accounts{{"Marcus Spear", 4000.25}, {"Kathleen Spear", 6250.02}, {"Bill Spear", 250050.76}, {"Peach", 25}, {"Karen Spear", 55555.55}};
 
-void initialSelection(bool progRun);
-void accountOptions(bool progRun);
+void initialSelection();
+void accountOptions();
 
 int main()
 {
-    bool programRunning = true; // program state
-
     std::cout << "***********Banking Program***********\n";
 
     while (programRunning)
     {
-
-        initialSelection(programRunning);
+        initialSelection();
 
         if (programRunning != false)
         {
-            accountOptions(programRunning);
+            accountOptions();
         }
     }
 
@@ -38,7 +37,7 @@ int main()
 /**
  * function for selecting an existing account, creating a new one, or deleting existing one
  */
-void initialSelection(bool progRun)
+void initialSelection()
 {
     bool inMenu = true;
 
@@ -106,7 +105,7 @@ void initialSelection(bool progRun)
         }
         else if (mainSelect == "4")
         {
-            progRun = false;
+            programRunning = false;
             inMenu = false;
             std::cout << "Successfully exited program \n";
         }
@@ -120,12 +119,12 @@ void initialSelection(bool progRun)
 /**
  * function for account options like deposit and withdrawal
  */
-void accountOptions(bool progRun)
+void accountOptions()
 {
     BankAccount acct(name, accounts[name]);
     std::cin.clear();
 
-    std::cout << "Account for " << acct.owner();
+    std::cout << "\nAccount for " << acct.owner();
 
     do
     {
@@ -182,7 +181,7 @@ void accountOptions(bool progRun)
         case 5:
             std::cout << "\nExited " << acct.owner() << "'s account\n";
             std::cout << "Successfully exited program \n";
-            progRun = false;
+            programRunning = false;
             break;
         default:
             std::cout << "\nInvalid selection";
