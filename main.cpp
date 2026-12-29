@@ -35,6 +35,9 @@ int main()
     return 0;
 }
 
+/**
+ * function for selecting an existing account, creating a new one, or deleting existing one
+ */
 void initialSelection(bool progRun)
 {
     bool inMenu = true;
